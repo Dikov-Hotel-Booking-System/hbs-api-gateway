@@ -6,7 +6,7 @@
 
 ## 📌 Описание
 
-API Gateway направляет запрос `GET /api/hotels` в `hbs-hotel-service`.
+API Gateway направляет внешние запросы к сервисам Hotel Booking System.
 
 ---
 
