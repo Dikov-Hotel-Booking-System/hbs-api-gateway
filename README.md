@@ -6,7 +6,7 @@
 
 ## 📌 Описание
 
-API Gateway направляет `GET /api/hotels` в `hbs-hotel-service`. Eureka помогает найти экземпляр сервиса на его текущем порту.
+API Gateway направляет запрос `GET /api/hotels` в `hbs-hotel-service`.
 
 ---
 
@@ -29,45 +29,12 @@ API Gateway направляет `GET /api/hotels` в `hbs-hotel-service`. Eurek
 
 ## 🚀 Локальный запуск
 
-1. Убедиться, что установлена JDK 21, и запустить [hbs-eureka-server](https://github.com/Dikov-Hotel-Booking-System/hbs-eureka-server)
+1. Установить JDK 21 и запустить [Eureka](https://github.com/Dikov-Hotel-Booking-System/hbs-eureka-server).
+2. Из корня проекта выполнить команду.
 
-   Адрес Eureka по умолчанию: `http://localhost:8761/eureka/`.
-
-2. Создать папку `config` в корне проекта и файл `config/application.yaml` с содержимым ниже
-   ```yaml
-   server:
-     port: 8080
-
-   eureka:
-     client:
-       service-url:
-         defaultZone: "http://localhost:8761/eureka/"
-   ```
-
-   Локальный файл переопределяет значения из `src/main/resources/application.yaml`
-   через `spring.config.import: optional:file:./config/application.yaml`.
-   Папка `config` исключена из Git.
-
-   Если значения по умолчанию подходят, локальный файл можно не создавать.
-
-3. Из корня проекта выполнить команду
-   ```shell
+   ```powershell
    .\gradlew.bat bootRun
    ```
-
-   Порт приложения по умолчанию: `8080`. Его можно изменить в локальном файле настроек.
-
----
-
-## 📦 Сборка JAR и Docker-образа
-
-```shell
-.\gradlew.bat bootJar
-docker build --tag hbs-api-gateway:local .
-```
-
-Исполняемый JAR находится в `build/libs/app.jar`. Dockerfile использует JRE 21
-и запускает приложение от пользователя `10001:10001`.
 
 ---
 
@@ -77,12 +44,3 @@ docker build --tag hbs-api-gateway:local .
 |--------|------------|
 | [Репозиторий](https://github.com/Dikov-Hotel-Booking-System/hbs-api-gateway) | Исходный код сервиса |
 | [GitHub Actions](https://github.com/Dikov-Hotel-Booking-System/hbs-api-gateway/actions) | Запуски CI |
-
----
-
-## 🧪 Тестирование сервиса
-
-Тестовых зависимостей и тестовых классов в сервисе нет.
-В общем CI задача `test` завершается с `NO-SOURCE`.
-
----
