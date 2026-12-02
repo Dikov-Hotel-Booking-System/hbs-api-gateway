@@ -15,7 +15,7 @@ spring:
             - id: booking-service
               uri: lb://hbs-booking-service
               predicates:
-                - Path=/api/bookings
+                - Path=/api/bookings,/api/booking/{id}
 
 server:
   port: 8080
