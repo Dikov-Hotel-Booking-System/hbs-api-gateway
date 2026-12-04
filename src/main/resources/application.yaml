@@ -11,7 +11,7 @@ spring:
             - id: hotel-service
               uri: lb://hbs-hotel-service
               predicates:
-                - Path=/api/hotels
+                - Path=/api/hotels,/api/rooms
             - id: booking-service
               uri: lb://hbs-booking-service
               predicates:
