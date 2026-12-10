@@ -8,14 +8,21 @@ spring:
       server:
         webflux:
           routes:
+            - id: hotel-internal
+              uri: no://op
+              order: -1
+              predicates:
+                - Path=/api/rooms/{id}/confirm-availability/**,/api/rooms/{id}/release/**
+              filters:
+                - SetStatus=404
             - id: hotel-service
               uri: lb://hbs-hotel-service
               predicates:
-                - Path=/api/hotels,/api/rooms,/api/rooms/statistics
+                - Path=/api/hotels/**,/api/rooms/**
             - id: booking-service
               uri: lb://hbs-booking-service
               predicates:
-                - Path=/api/bookings,/api/booking/{id},/api/user
+                - Path=/api/booking/**,/api/bookings/**,/api/user/**
 
 server:
   port: 8080
